@@ -1,68 +1,40 @@
-import React, { useState } from 'react';
-import { ThemeProvider } from 'styled-components';
-import { theme } from './styles/theme';
-import { GlobalStyles } from './styles/GlobalStyles';
-import {
-  Grid,
-  Row,
-  Column,
-  Box,
-  Button,
-  IconButton,
-  ButtonGroup,
-  Sidebar,
-  SidebarLayout,
-  Collapsible,
-  TreeItem,
-  Tooltip,
-  Modal,
-  ConfirmDialog,
-  SnackbarProvider,
-  useSnackbar,
-  ContextMenu,
-  Input,
-  Textarea,
-  Switch,
-  Checkbox,
-  Radio,
-  RadioGroup,
-  Select,
-  MultiSelect,
-  Loader,
-  Skeleton,
-  PageLoader,
-  ContentLoader,
-} from './components';
-import { useGetData } from './hooks/useGetData';
+import { useState } from "react";
+import { ThemeProvider } from "styled-components";
+import { Box } from "./components/Box/Box";
+import { IconButton } from "./components/Box/styles";
+import { Button } from "./components/Button/Button";
+import ButtonGroup from "./components/Button/ButtonGroup";
+import Collapsible from "./components/Collapsible/Collapsible";
+import TreeItem from "./components/Collapsible/TreeItem";
+import { ContextMenu } from "./components/ContextMenu/ContextMenu";
+import FileIcon from "./components/Icon/FileIcon";
+import FolderIcon from "./components/Icon/FolderIcon";
+import MoreIcon from "./components/Icon/MoreIcon";
+import SettingsIcon from "./components/Icon/SettingsIcon";
+import ContentLoader from "./components/Loader/ContentLoader";
+import Loader from "./components/Loader/Loader";
+import PageLoader from "./components/Loader/PageLoader";
+import Skeleton from "./components/Loader/Skeleton";
+import ConfirmDialog from "./components/Modal/ConfirmDialog";
+import Modal from "./components/Modal/Modal";
+import Sidebar from "./components/Sidebar/Sidebar";
+import SidebarLayout from "./components/Sidebar/SidebarLayout";
+import { useSnackbar, SnackbarProvider } from "./components/Snackbar";
+import { Tooltip } from "./components/Tooltip/Tooltip";
+import useGetData from "./hooks/useGetData";
+import { GlobalStyles } from "./styles/GlobalStyles";
+import { theme } from "./styles/theme";
+import { Checkbox } from "./components/Form/Checkbox";
+import Input from "./components/Form/Input";
+import MultiSelect from "./components/Form/MultiSelect";
+import Radio from "./components/Form/Radio";
+import RadioGroup from "./components/Form/RadioGroup";
+import { Select } from "./components/Form/Select";
+import { Switch } from "./components/Form/Switch";
+import Textarea from "./components/Form/Textarea";
+import { Column, Row } from "./components/Layout/Column";
+import Grid from "./components/Layout/Grid";
 
-// Icons for demo
-const FolderIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M14.5 3H7.71l-.85-.85L6.51 2h-5l-.5.5v11l.5.5h13l.5-.5v-10L14.5 3zm-.51 8.49V13h-12V7h12v4.49z"/>
-  </svg>
-);
-
-const FileIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M13.71 4.29l-3-3L10 1H4L3 2v12l1 1h9l1-1V5l-.29-.71zM13 14H4V2h5v4h4v8z"/>
-  </svg>
-);
-
-const SettingsIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M9.1 4.4L8.6 2H7.4l-.5 2.4-.7.3-2-1.3-.9.8 1.3 2-.2.7-2.4.5v1.2l2.4.5.3.8-1.3 2 .8.8 2-1.3.8.3.4 2.3h1.2l.5-2.4.8-.3 2 1.3.8-.8-1.3-2 .3-.8 2.3-.4V7.4l-2.4-.5-.3-.8 1.3-2-.8-.8-2 1.3-.7-.2zM9.4 1l.5 2.4L12 2.1l2 2-1.4 2.1 2.4.4v2.8l-2.4.5L14 12l-2 2-2.1-1.4-.5 2.4H6.6l-.5-2.4L4 14l-2-2 1.4-2.1L1 9.4V6.6l2.4-.5L2 4l2-2 2.1 1.4.4-2.4h3zm-1.4 8a1 1 0 100-2 1 1 0 000 2z"/>
-  </svg>
-);
-
-const MoreIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-    <circle cx="8" cy="3" r="1.5"/>
-    <circle cx="8" cy="8" r="1.5"/>
-    <circle cx="8" cy="13" r="1.5"/>
-  </svg>
-);
-
-// Demo Content Component
 const DemoContent: React.FC = () => {
   const { showSnackbar } = useSnackbar();
   
@@ -201,7 +173,7 @@ const DemoContent: React.FC = () => {
               label="Text Input"
               placeholder="Enter text..."
               value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInputValue(e.target.value)}
               fullWidth
             />
             <Input
