@@ -89,7 +89,6 @@ npm run dev
 Wrap your application with `ThemeProvider` and `SnackbarProvider`:
 
 ```tsx
-import React from 'react';
 import { ThemeProvider } from 'styled-components';
 import { theme } from './styles/theme';
 import { GlobalStyles } from './styles/GlobalStyles';
@@ -98,7 +97,7 @@ import { SnackbarProvider } from './components';
 const App = () => {
   return (
     <ThemeProvider theme={theme}>
-      <GlobalStyles />
+      <GlobalStyles theme={theme} />
       <SnackbarProvider>
         <YourApp />
       </SnackbarProvider>
@@ -120,7 +119,7 @@ export default App;
 CSS Grid-based layout component with flexible configuration.
 
 ```tsx
-import { Grid } from './components';
+import Grid from "@/components/Layout/Grid";
 
 // Basic grid with 3 columns
 <Grid columns={3} gap="16px">
@@ -193,7 +192,9 @@ import { Grid } from './components';
 Flexbox-based layout components for vertical and horizontal arrangements.
 
 ```tsx
-import { Column, Row } from './components';
+import { Button } from "@/components/Button/Button";
+import { Column } from "@/components/Layout/Column";
+import { Row } from "@/components/Layout/Row";
 
 // Basic column layout
 <Column gap="16px">
@@ -260,7 +261,9 @@ import { Column, Row } from './components';
 Flexible item for use within Column or Row.
 
 ```tsx
-import { Column, Row, FlexItem } from './components';
+import { Column } from "@/components/Layout/Column";
+import { FlexItem } from "@/components/Layout/FlexItem";
+import { Row } from "@/components/Layout/Row";
 
 <Row gap="16px">
   <FlexItem shrink={0} basis="200px">
@@ -298,7 +301,8 @@ import { Column, Row, FlexItem } from './components';
 Full viewport and constrained container components.
 
 ```tsx
-import { FullScreen, Container } from './components';
+import Container from "@/components/Layout/Container";
+import { FullScreen } from "@/components/Layout/FullScreen";
 
 // Fullscreen centered content
 <FullScreen center>
@@ -345,7 +349,12 @@ import { FullScreen, Container } from './components';
 Versatile container component with optional header, footer, and various styles.
 
 ```tsx
-import { Box } from './components';
+import { Box } from "@/components/Box/Box";
+import { IconButton } from "@/components/Box/styles";
+import { Button } from "@/components/Button/Button";
+import MoreIcon from "@/components/Icon/MoreIcon";
+import SettingsIcon from "@/components/Icon/SettingsIcon";
+import { Row } from "@/components/Layout/Row";
 
 // Simple box
 <Box>
@@ -451,7 +460,8 @@ import { Box } from './components';
 Primary button component with multiple variants and states.
 
 ```tsx
-import { Button } from './components';
+import { Button } from "@/components/Button/Button";
+import { CheckIcon } from "@/components/Form/styles";
 
 // Variants
 <Button variant="primary">Primary</Button>
@@ -507,7 +517,9 @@ import { Button } from './components';
 Icon-only button for compact actions.
 
 ```tsx
-import { IconButton } from './components';
+import CloseIcon from '@/components/Icon/CloseIcon';
+import SettingsIcon from '@/components/Icon/SettingsIcon';
+import { IconButton } from '@/components/Box/styles';
 
 // Sizes
 <IconButton size="sm"><EditIcon /></IconButton>
@@ -537,7 +549,7 @@ import { IconButton } from './components';
 Text-only button with link-like appearance.
 
 ```tsx
-import { TextButton } from './components';
+import TextButton from "@/components/Button/TextButton";
 
 <TextButton onClick={() => handleClick()}>
   Click me
@@ -555,7 +567,8 @@ import { TextButton } from './components';
 Group multiple buttons together.
 
 ```tsx
-import { ButtonGroup, Button } from './components';
+import { Button } from "@/components/Button/Button";
+import ButtonGroup from "@/components/Button/ButtonGroup";
 
 // Spaced buttons
 <ButtonGroup>
@@ -585,7 +598,10 @@ import { ButtonGroup, Button } from './components';
 Resizable and collapsible sidebar component.
 
 ```tsx
-import { Sidebar, SidebarLayout } from './components';
+import { Button } from "@/components/Button/Button";
+import Sidebar from "@/components/Sidebar/Sidebar";
+import SidebarLayout from "@/components/Sidebar/SidebarLayout";
+import { MainContent } from "@/components/Sidebar/styles";
 
 // Basic sidebar with layout
 <SidebarLayout
@@ -675,7 +691,9 @@ import { Sidebar, SidebarLayout } from './components';
 Expandable/collapsible section component.
 
 ```tsx
-import { Collapsible } from './components';
+import { IconButton } from "@/components/Box/styles";
+import Collapsible from "@/components/Collapsible/Collapsible";
+import FolderIcon from "@/components/Icon/FolderIcon";
 
 // Basic collapsible
 <Collapsible title="Section Title">
@@ -734,7 +752,11 @@ import { Collapsible } from './components';
 Tree view item for file explorers and hierarchical lists.
 
 ```tsx
-import { TreeItem, Collapsible } from './components';
+import { IconButton } from "@/components/Box/styles";
+import Collapsible from "@/components/Collapsible/Collapsible";
+import TreeItem from "@/components/Collapsible/TreeItem";
+import FileIcon from "@/components/Icon/FileIcon";
+import FolderIcon from "@/components/Icon/FolderIcon";
 
 // Simple tree item (leaf node)
 <TreeItem 
@@ -810,7 +832,11 @@ import { TreeItem, Collapsible } from './components';
 Hover tooltip component with positioning.
 
 ```tsx
-import { Tooltip } from './components';
+import { IconButton } from "@/components/Box/styles";
+import { Button } from "@/components/Button/Button";
+import SettingsIcon from "@/components/Icon/SettingsIcon";
+import { Column } from "@/components/Layout/Column";
+import { Tooltip } from "@/components/Tooltip/Tooltip";
 
 // Basic tooltip
 <Tooltip content="This is a tooltip">
@@ -880,7 +906,12 @@ import { Tooltip } from './components';
 Flexible modal dialog with multiple variants.
 
 ```tsx
-import { Modal } from './components';
+import { Button } from "@/components/Button/Button";
+import Input from "@/components/Form/Input";
+import SuccessIcon from "@/components/Icon/SuccessIcon";
+import { Column } from "@/components/Layout/Column";
+import Modal from "@/components/Modal/Modal";
+import { useState } from "react";
 
 const [isOpen, setIsOpen] = useState(false);
 
@@ -1000,7 +1031,9 @@ const [isOpen, setIsOpen] = useState(false);
 Pre-built confirmation dialog.
 
 ```tsx
-import { ConfirmDialog } from './components';
+import { Column } from "@/components/Layout/Column";
+import ConfirmDialog from "@/components/Modal/ConfirmDialog";
+import { useState } from "react";
 
 const [isOpen, setIsOpen] = useState(false);
 
@@ -1080,7 +1113,10 @@ const [isOpen, setIsOpen] = useState(false);
 Toast notification system.
 
 ```tsx
-import { SnackbarProvider, useSnackbar } from './components';
+import App from "@/App";
+import { Button } from "@/components/Button/Button";
+import { Row } from "@/components/Layout/Row";
+import { SnackbarProvider, useSnackbar } from "@/components/Snackbar";
 
 // 1. Wrap your app with SnackbarProvider
 <SnackbarProvider maxSnackbars={5}>
@@ -1191,7 +1227,11 @@ const MyComponent = () => {
 Dropdown context menu with nested submenus.
 
 ```tsx
-import { ContextMenu } from './components';
+import { IconButton } from "@/components/Box/styles";
+import { Button } from "@/components/Button/Button";
+import { ContextMenu } from "@/components/ContextMenu/ContextMenu";
+import MoreIcon from "@/components/Icon/MoreIcon";
+import SettingsIcon from "@/components/Icon/SettingsIcon";
 
 // Basic menu
 const menuItems = [
@@ -1344,7 +1384,7 @@ interface MenuItemDivider {
 Text input with label, icons, and validation states.
 
 ```tsx
-import { Input } from './components';
+import Input from "@/components/Form/Input";
 
 // Basic input
 <Input
@@ -1422,7 +1462,7 @@ import { Input } from './components';
 Multi-line text input.
 
 ```tsx
-import { Textarea } from './components';
+import Textarea from "@/components/Form/Textarea";
 
 // Basic textarea
 <Textarea
@@ -1476,7 +1516,7 @@ import { Textarea } from './components';
 Toggle switch component.
 
 ```tsx
-import { Switch } from './components';
+import { Switch } from "@/components/Form/Switch";
 
 // Basic switch
 <Switch
@@ -1522,7 +1562,8 @@ import { Switch } from './components';
 Checkbox input component.
 
 ```tsx
-import { Checkbox } from './components';
+import { Checkbox } from "@/components/Form/Checkbox";
+import { Column } from "@/components/Layout/Column";
 
 // Basic checkbox
 <Checkbox
@@ -1569,7 +1610,9 @@ import { Checkbox } from './components';
 Radio button and group components.
 
 ```tsx
-import { Radio, RadioGroup } from './components';
+import Radio from "@/components/Form/Radio";
+import RadioGroup from "@/components/Form/RadioGroup";
+import { Column } from "@/components/Layout/Column";
 
 // Basic radio group
 <RadioGroup
@@ -1639,7 +1682,7 @@ import { Radio, RadioGroup } from './components';
 Single-value select dropdown.
 
 ```tsx
-import { Select } from './components';
+import { Select } from "@/components/Form/Select";
 
 // Basic select
 <Select
@@ -1746,7 +1789,7 @@ interface SelectOption {
 Multi-value select with tags.
 
 ```tsx
-import { MultiSelect } from './components';
+import MultiSelect from "@/components/Form/MultiSelect";
 
 // Basic multi-select
 <MultiSelect
@@ -1820,7 +1863,8 @@ import { MultiSelect } from './components';
 Animated loading indicator.
 
 ```tsx
-import { Loader } from './components';
+import { Box } from "@/components/Box/Box";
+import Loader from "@/components/Loader/Loader";
 
 // Default spinner
 <Loader />
@@ -1867,7 +1911,10 @@ import { Loader } from './components';
 Placeholder loading animation.
 
 ```tsx
-import { Skeleton } from './components';
+import { Box } from "@/components/Box/Box"
+import { Column } from "@/components/Layout/Column"
+import { Row } from "@/components/Layout/Row"
+import Skeleton from "@/components/Loader/Skeleton"
 
 // Text skeleton
 <Skeleton variant="text" width="60%" />
@@ -1925,7 +1972,9 @@ import { Skeleton } from './components';
 Fullscreen loading overlay that freezes UI.
 
 ```tsx
-import { PageLoader } from './components';
+import { Button } from "@/components/Button/Button";
+import PageLoader from "@/components/Loader/PageLoader";
+import { useState } from "react";
 
 const [isLoading, setIsLoading] = useState(false);
 
@@ -1961,7 +2010,10 @@ const [isLoading, setIsLoading] = useState(false);
 Loading overlay for content sections.
 
 ```tsx
-import { ContentLoader } from './components';
+import { Box } from "@/components/Box/Box"
+import { Column } from "@/components/Layout/Column"
+import ContentLoader from "@/components/Loader/ContentLoader"
+import Skeleton from "@/components/Loader/Skeleton"
 
 // Basic usage
 <ContentLoader isLoading={isFetching}>
@@ -2017,7 +2069,13 @@ import { ContentLoader } from './components';
 Basic data fetching hook with loading, error states, and refetch capability.
 
 ```tsx
-import { useGetData } from './hooks/useGetData';
+import { Button } from "@/components/Button/Button";
+import { Select } from "@/components/Form/Select";
+import { Column } from "@/components/Layout/Column";
+import ContentLoader from "@/components/Loader/ContentLoader";
+import Loader from "@/components/Loader/Loader";
+import useGetData from "@/hooks/useGetData";
+import { useState } from "react";
 
 // Basic usage
 const MyComponent = () => {
@@ -2110,7 +2168,13 @@ const CategoryProducts = () => {
 Data fetching with automatic polling.
 
 ```tsx
-import { useGetDataWithPolling } from './hooks/useGetData';
+import { Box } from "@/components/Box/Box";
+import { Button } from "@/components/Button/Button";
+import { Column } from "@/components/Layout/Column";
+import { Row } from "@/components/Layout/Row";
+import Loader from "@/components/Loader/Loader";
+import useGetDataWithPolling from "@/hooks/useGetDataWithPolling";
+import { Stats } from "fs";
 
 const LiveDashboard = () => {
   const { 
@@ -2165,7 +2229,12 @@ const LiveDashboard = () => {
 Data fetching with caching support.
 
 ```tsx
-import { useGetDataCached } from './hooks/useGetData';
+import { Box } from "@/components/Box/Box";
+import { IconButton } from "@/components/Box/styles";
+import { Row } from "@/components/Layout/Row";
+import ContentLoader from "@/components/Loader/ContentLoader";
+import { Tooltip } from "@/components/Tooltip/Tooltip";
+import { useGetDataCached } from "@/hooks/useGetDataCached";
 
 const ProductList = () => {
   const { 
