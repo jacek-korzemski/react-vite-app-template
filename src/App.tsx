@@ -32,8 +32,9 @@ import RadioGroup from "./components/Form/RadioGroup";
 import { Select } from "./components/Form/Select";
 import { Switch } from "./components/Form/Switch";
 import Textarea from "./components/Form/Textarea";
-import { Column, Row } from "./components/Layout/Column";
+import { Column } from "./components/Layout/Column";
 import Grid from "./components/Layout/Grid";
+import { Row } from "./components/Layout/Row";
 
 const DemoContent: React.FC = () => {
   const { showSnackbar } = useSnackbar();
